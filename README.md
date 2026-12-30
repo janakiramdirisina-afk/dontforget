@@ -23,28 +23,8 @@ The receiving agent reads the summary and checks your current files before conti
 
 ## How dontforget resumes Claude Code work in Codex
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '9px'}, 'flowchart': {'nodeSpacing': 30, 'rankSpacing': 40, 'padding': 20}}}%%
-flowchart TD
-    A["Open Codex in the project<br/>Ask $dontforget to continue"] --> B["SKILL.md guides Codex<br/>cli.py runs dontforget digest"]
-    B --> C["source.py reads Claude session<br/>& follows its active branch<br/>(current conversation path)"]
-    B --> D["explore.py finds subagents<br/>(delegated workers)<br/>source.py reads their records"]
-    C --> E["privacy.py masks secrets &<br/>filters thinking blocks<br/>(internal notes)"]
-    D --> E
-    E --> F["digest.py summarizes requests,<br/>tool results & pending work<br/>explore.py adds worker notes"]
-    G["Git reports current<br/>file changes"] --> F
-    F --> H["render.py trims the digest<br/>to a length limit<br/>Codex reads it"]
-    H --> Q{"What else does<br/>Codex need?"}
-    Q -->|A cited line| S["dontforget show FILE --line N<br/>Read record or saved output"]
-    Q -->|Another session<br/>or worker| I["dontforget index<br/>List available files"]
-    Q -->|An earlier<br/>conversation path| T["dontforget tree FILE<br/>Follow lines in that path"]
-    Q -->|A file or command<br/>mention| R["dontforget search TEXT<br/>Find matching records"]
-    S --> Q
-    I --> Q
-    T --> Q
-    R --> Q
-    Q -->|Ready to continue| Z["Check current files &<br/>unfinished work<br/>Resume the task"]
-```
+<img width="668" height="731" alt="image" src="https://github.com/user-attachments/assets/212c0b34-3e1e-4497-a616-ee4e76b490e6" />
+
 
 In the reverse direction, Claude Code runs `dontforget digest --source codex` to pick up work from Codex.
 
