@@ -21,17 +21,31 @@ Reload VS Code, open the project you were coding in, and start a new chat with t
 
 The receiving agent reads the summary and checks your current files before continuing.
 
-## What happens when you switch
+## How dontforget resumes Claude Code work in Codex
 
 ```mermaid
-flowchart LR
-    A["Ask the other agent to continue"] --> B["The dontforget skill reads the previous session"]
-    B --> C["The agent gets a short summary"]
-    C --> D{"Need more detail?"}
-    D -->|Yes| E["Look up the relevant log or output"]
-    E --> D
-    D -->|No| F["Check the current files and resume"]
+flowchart TD
+    A["Open Codex in the same project<br/>Ask $dontforget to continue"] --> B["SKILL.md guides Codex<br/>cli.py runs dontforget digest"]
+    B --> C["source.py reads the selected Claude session<br/>and follows its active branch (current conversation path)"]
+    B --> D["explore.py finds the session’s subagents (delegated workers)<br/>source.py reads their records"]
+    C --> E["privacy.py masks common secrets and filters thinking blocks<br/>(internal notes) as records are read"]
+    D --> E
+    E --> F["digest.py summarizes requests, tool results, and pending work<br/>explore.py adds worker summaries and lookup instructions"]
+    G["Git reports current file changes"] --> F
+    F --> H["render.py fits the digest (work summary) to a length limit<br/>Codex reads it"]
+    H --> Q{"What else does Codex need?"}
+    Q -->|A cited line| S["dontforget show FILE --line N<br/>Read that record or saved output"]
+    Q -->|Another session or worker| I["dontforget index<br/>List available files"]
+    Q -->|An earlier conversation path| T["dontforget tree FILE<br/>Follow the lines in that path"]
+    Q -->|A file or command mention| R["dontforget search TEXT<br/>Find matching records"]
+    S --> Q
+    I --> Q
+    T --> Q
+    R --> Q
+    Q -->|Ready to continue| Z["Check current files and unfinished work<br/>Resume the task"]
 ```
+
+In the reverse direction, Claude Code runs `dontforget digest --source codex` to pick up work from Codex.
 
 | What the skill can find | How it helps the receiving agent |
 | --- | --- |
