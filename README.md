@@ -24,7 +24,7 @@ The receiving agent reads the summary and checks your current files before conti
 ## How dontforget resumes Claude Code work in Codex
 
 ```mermaid
-%%{init: {'themeVariables': {'fontSize': '8px'}, 'flowchart': {'nodeSpacing': 30, 'rankSpacing': 40, 'padding': 20}}}%%
+%%{init: {'themeVariables': {'fontSize': '9px'}, 'flowchart': {'nodeSpacing': 30, 'rankSpacing': 40, 'padding': 20}}}%%
 flowchart TD
     A["Open Codex in the project<br/>Ask $dontforget to continue"] --> B["SKILL.md guides Codex<br/>cli.py runs dontforget digest"]
     B --> C["source.py reads Claude session<br/>& follows its active branch<br/>(current conversation path)"]
